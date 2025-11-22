@@ -1,0 +1,1115 @@
+Created by PLY (http://www.dabeaz.com/ply)
+
+Grammar
+
+Rule 0     S' -> program
+Rule 1     program -> statement_list
+Rule 2     statement_list -> statement statement_list_tail
+Rule 3     statement_list_tail -> statement statement_list_tail
+Rule 4     statement_list_tail -> <empty>
+Rule 5     statement -> variable_declaration
+Rule 6     statement -> assignment_statement
+Rule 7     statement -> if_else_statement
+Rule 8     statement -> for_loop_statement
+Rule 9     statement -> block_statement
+Rule 10    variable_declaration -> INT ID SEMI
+Rule 11    variable_declaration -> FLOATTYPE ID SEMI
+Rule 12    assignment_statement -> ID ASSIGN expression SEMI
+Rule 13    assignment_no_semi -> ID ASSIGN expression
+Rule 14    if_else_statement -> IF LPAREN expression RPAREN statement ELSE statement
+Rule 15    for_loop_statement -> FOR LPAREN assignment_statement expression SEMI assignment_no_semi RPAREN statement
+Rule 16    block_statement -> LBRACE statement_list RBRACE
+Rule 17    expression -> comparison
+Rule 18    comparison -> addition EQUALITY addition
+Rule 19    comparison -> addition LESS_THAN addition
+Rule 20    comparison -> addition
+Rule 21    addition -> multiplication addition_tail
+Rule 22    addition_tail -> PLUS multiplication addition_tail
+Rule 23    addition_tail -> MINUS multiplication addition_tail
+Rule 24    addition_tail -> <empty>
+Rule 25    multiplication -> base multiplication_tail
+Rule 26    multiplication_tail -> TIMES base multiplication_tail
+Rule 27    multiplication_tail -> DIVIDE base multiplication_tail
+Rule 28    multiplication_tail -> <empty>
+Rule 29    base -> NUMBER
+Rule 30    base -> FLOAT
+Rule 31    base -> ID
+Rule 32    base -> LPAREN expression RPAREN
+
+Terminals, with rules where they appear
+
+ASSIGN               : 12 13
+DIVIDE               : 27
+ELSE                 : 14
+EQUALITY             : 18
+FLOAT                : 30
+FLOATTYPE            : 11
+FOR                  : 15
+ID                   : 10 11 12 13 31
+IF                   : 14
+INT                  : 10
+LBRACE               : 16
+LESS_THAN            : 19
+LPAREN               : 14 15 32
+MINUS                : 23
+NUMBER               : 29
+PLUS                 : 22
+RBRACE               : 16
+RPAREN               : 14 15 32
+SEMI                 : 10 11 12 15
+TIMES                : 26
+error                : 
+
+Nonterminals, with rules where they appear
+
+addition             : 18 18 19 19 20
+addition_tail        : 21 22 23
+assignment_no_semi   : 15
+assignment_statement : 6 15
+base                 : 25 26 27
+block_statement      : 9
+comparison           : 17
+expression           : 12 13 14 15 32
+for_loop_statement   : 8
+if_else_statement    : 7
+multiplication       : 21 22 23
+multiplication_tail  : 25 26 27
+program              : 0
+statement            : 2 3 14 14 15
+statement_list       : 1 16
+statement_list_tail  : 2 3
+variable_declaration : 5
+
+
+state 0
+
+    (0) S' -> . program
+    (1) program -> . statement_list
+    (2) statement_list -> . statement statement_list_tail
+    (5) statement -> . variable_declaration
+    (6) statement -> . assignment_statement
+    (7) statement -> . if_else_statement
+    (8) statement -> . for_loop_statement
+    (9) statement -> . block_statement
+    (10) variable_declaration -> . INT ID SEMI
+    (11) variable_declaration -> . FLOATTYPE ID SEMI
+    (12) assignment_statement -> . ID ASSIGN expression SEMI
+    (14) if_else_statement -> . IF LPAREN expression RPAREN statement ELSE statement
+    (15) for_loop_statement -> . FOR LPAREN assignment_statement expression SEMI assignment_no_semi RPAREN statement
+    (16) block_statement -> . LBRACE statement_list RBRACE
+
+    INT             shift and go to state 9
+    FLOATTYPE       shift and go to state 11
+    ID              shift and go to state 10
+    IF              shift and go to state 12
+    FOR             shift and go to state 13
+    LBRACE          shift and go to state 14
+
+    program                        shift and go to state 1
+    statement_list                 shift and go to state 2
+    statement                      shift and go to state 3
+    variable_declaration           shift and go to state 4
+    assignment_statement           shift and go to state 5
+    if_else_statement              shift and go to state 6
+    for_loop_statement             shift and go to state 7
+    block_statement                shift and go to state 8
+
+state 1
+
+    (0) S' -> program .
+
+
+
+state 2
+
+    (1) program -> statement_list .
+
+    $end            reduce using rule 1 (program -> statement_list .)
+
+
+state 3
+
+    (2) statement_list -> statement . statement_list_tail
+    (3) statement_list_tail -> . statement statement_list_tail
+    (4) statement_list_tail -> .
+    (5) statement -> . variable_declaration
+    (6) statement -> . assignment_statement
+    (7) statement -> . if_else_statement
+    (8) statement -> . for_loop_statement
+    (9) statement -> . block_statement
+    (10) variable_declaration -> . INT ID SEMI
+    (11) variable_declaration -> . FLOATTYPE ID SEMI
+    (12) assignment_statement -> . ID ASSIGN expression SEMI
+    (14) if_else_statement -> . IF LPAREN expression RPAREN statement ELSE statement
+    (15) for_loop_statement -> . FOR LPAREN assignment_statement expression SEMI assignment_no_semi RPAREN statement
+    (16) block_statement -> . LBRACE statement_list RBRACE
+
+    $end            reduce using rule 4 (statement_list_tail -> .)
+    RBRACE          reduce using rule 4 (statement_list_tail -> .)
+    INT             shift and go to state 9
+    FLOATTYPE       shift and go to state 11
+    ID              shift and go to state 10
+    IF              shift and go to state 12
+    FOR             shift and go to state 13
+    LBRACE          shift and go to state 14
+
+    statement                      shift and go to state 15
+    statement_list_tail            shift and go to state 16
+    variable_declaration           shift and go to state 4
+    assignment_statement           shift and go to state 5
+    if_else_statement              shift and go to state 6
+    for_loop_statement             shift and go to state 7
+    block_statement                shift and go to state 8
+
+state 4
+
+    (5) statement -> variable_declaration .
+
+    INT             reduce using rule 5 (statement -> variable_declaration .)
+    FLOATTYPE       reduce using rule 5 (statement -> variable_declaration .)
+    ID              reduce using rule 5 (statement -> variable_declaration .)
+    IF              reduce using rule 5 (statement -> variable_declaration .)
+    FOR             reduce using rule 5 (statement -> variable_declaration .)
+    LBRACE          reduce using rule 5 (statement -> variable_declaration .)
+    $end            reduce using rule 5 (statement -> variable_declaration .)
+    RBRACE          reduce using rule 5 (statement -> variable_declaration .)
+    ELSE            reduce using rule 5 (statement -> variable_declaration .)
+
+
+state 5
+
+    (6) statement -> assignment_statement .
+
+    INT             reduce using rule 6 (statement -> assignment_statement .)
+    FLOATTYPE       reduce using rule 6 (statement -> assignment_statement .)
+    ID              reduce using rule 6 (statement -> assignment_statement .)
+    IF              reduce using rule 6 (statement -> assignment_statement .)
+    FOR             reduce using rule 6 (statement -> assignment_statement .)
+    LBRACE          reduce using rule 6 (statement -> assignment_statement .)
+    $end            reduce using rule 6 (statement -> assignment_statement .)
+    RBRACE          reduce using rule 6 (statement -> assignment_statement .)
+    ELSE            reduce using rule 6 (statement -> assignment_statement .)
+
+
+state 6
+
+    (7) statement -> if_else_statement .
+
+    INT             reduce using rule 7 (statement -> if_else_statement .)
+    FLOATTYPE       reduce using rule 7 (statement -> if_else_statement .)
+    ID              reduce using rule 7 (statement -> if_else_statement .)
+    IF              reduce using rule 7 (statement -> if_else_statement .)
+    FOR             reduce using rule 7 (statement -> if_else_statement .)
+    LBRACE          reduce using rule 7 (statement -> if_else_statement .)
+    $end            reduce using rule 7 (statement -> if_else_statement .)
+    RBRACE          reduce using rule 7 (statement -> if_else_statement .)
+    ELSE            reduce using rule 7 (statement -> if_else_statement .)
+
+
+state 7
+
+    (8) statement -> for_loop_statement .
+
+    INT             reduce using rule 8 (statement -> for_loop_statement .)
+    FLOATTYPE       reduce using rule 8 (statement -> for_loop_statement .)
+    ID              reduce using rule 8 (statement -> for_loop_statement .)
+    IF              reduce using rule 8 (statement -> for_loop_statement .)
+    FOR             reduce using rule 8 (statement -> for_loop_statement .)
+    LBRACE          reduce using rule 8 (statement -> for_loop_statement .)
+    $end            reduce using rule 8 (statement -> for_loop_statement .)
+    RBRACE          reduce using rule 8 (statement -> for_loop_statement .)
+    ELSE            reduce using rule 8 (statement -> for_loop_statement .)
+
+
+state 8
+
+    (9) statement -> block_statement .
+
+    INT             reduce using rule 9 (statement -> block_statement .)
+    FLOATTYPE       reduce using rule 9 (statement -> block_statement .)
+    ID              reduce using rule 9 (statement -> block_statement .)
+    IF              reduce using rule 9 (statement -> block_statement .)
+    FOR             reduce using rule 9 (statement -> block_statement .)
+    LBRACE          reduce using rule 9 (statement -> block_statement .)
+    $end            reduce using rule 9 (statement -> block_statement .)
+    RBRACE          reduce using rule 9 (statement -> block_statement .)
+    ELSE            reduce using rule 9 (statement -> block_statement .)
+
+
+state 9
+
+    (10) variable_declaration -> INT . ID SEMI
+
+    ID              shift and go to state 17
+
+
+state 10
+
+    (12) assignment_statement -> ID . ASSIGN expression SEMI
+
+    ASSIGN          shift and go to state 18
+
+
+state 11
+
+    (11) variable_declaration -> FLOATTYPE . ID SEMI
+
+    ID              shift and go to state 19
+
+
+state 12
+
+    (14) if_else_statement -> IF . LPAREN expression RPAREN statement ELSE statement
+
+    LPAREN          shift and go to state 20
+
+
+state 13
+
+    (15) for_loop_statement -> FOR . LPAREN assignment_statement expression SEMI assignment_no_semi RPAREN statement
+
+    LPAREN          shift and go to state 21
+
+
+state 14
+
+    (16) block_statement -> LBRACE . statement_list RBRACE
+    (2) statement_list -> . statement statement_list_tail
+    (5) statement -> . variable_declaration
+    (6) statement -> . assignment_statement
+    (7) statement -> . if_else_statement
+    (8) statement -> . for_loop_statement
+    (9) statement -> . block_statement
+    (10) variable_declaration -> . INT ID SEMI
+    (11) variable_declaration -> . FLOATTYPE ID SEMI
+    (12) assignment_statement -> . ID ASSIGN expression SEMI
+    (14) if_else_statement -> . IF LPAREN expression RPAREN statement ELSE statement
+    (15) for_loop_statement -> . FOR LPAREN assignment_statement expression SEMI assignment_no_semi RPAREN statement
+    (16) block_statement -> . LBRACE statement_list RBRACE
+
+    INT             shift and go to state 9
+    FLOATTYPE       shift and go to state 11
+    ID              shift and go to state 10
+    IF              shift and go to state 12
+    FOR             shift and go to state 13
+    LBRACE          shift and go to state 14
+
+    statement_list                 shift and go to state 22
+    statement                      shift and go to state 3
+    variable_declaration           shift and go to state 4
+    assignment_statement           shift and go to state 5
+    if_else_statement              shift and go to state 6
+    for_loop_statement             shift and go to state 7
+    block_statement                shift and go to state 8
+
+state 15
+
+    (3) statement_list_tail -> statement . statement_list_tail
+    (3) statement_list_tail -> . statement statement_list_tail
+    (4) statement_list_tail -> .
+    (5) statement -> . variable_declaration
+    (6) statement -> . assignment_statement
+    (7) statement -> . if_else_statement
+    (8) statement -> . for_loop_statement
+    (9) statement -> . block_statement
+    (10) variable_declaration -> . INT ID SEMI
+    (11) variable_declaration -> . FLOATTYPE ID SEMI
+    (12) assignment_statement -> . ID ASSIGN expression SEMI
+    (14) if_else_statement -> . IF LPAREN expression RPAREN statement ELSE statement
+    (15) for_loop_statement -> . FOR LPAREN assignment_statement expression SEMI assignment_no_semi RPAREN statement
+    (16) block_statement -> . LBRACE statement_list RBRACE
+
+    $end            reduce using rule 4 (statement_list_tail -> .)
+    RBRACE          reduce using rule 4 (statement_list_tail -> .)
+    INT             shift and go to state 9
+    FLOATTYPE       shift and go to state 11
+    ID              shift and go to state 10
+    IF              shift and go to state 12
+    FOR             shift and go to state 13
+    LBRACE          shift and go to state 14
+
+    statement                      shift and go to state 15
+    statement_list_tail            shift and go to state 23
+    variable_declaration           shift and go to state 4
+    assignment_statement           shift and go to state 5
+    if_else_statement              shift and go to state 6
+    for_loop_statement             shift and go to state 7
+    block_statement                shift and go to state 8
+
+state 16
+
+    (2) statement_list -> statement statement_list_tail .
+
+    $end            reduce using rule 2 (statement_list -> statement statement_list_tail .)
+    RBRACE          reduce using rule 2 (statement_list -> statement statement_list_tail .)
+
+
+state 17
+
+    (10) variable_declaration -> INT ID . SEMI
+
+    SEMI            shift and go to state 24
+
+
+state 18
+
+    (12) assignment_statement -> ID ASSIGN . expression SEMI
+    (17) expression -> . comparison
+    (18) comparison -> . addition EQUALITY addition
+    (19) comparison -> . addition LESS_THAN addition
+    (20) comparison -> . addition
+    (21) addition -> . multiplication addition_tail
+    (25) multiplication -> . base multiplication_tail
+    (29) base -> . NUMBER
+    (30) base -> . FLOAT
+    (31) base -> . ID
+    (32) base -> . LPAREN expression RPAREN
+
+    NUMBER          shift and go to state 31
+    FLOAT           shift and go to state 32
+    ID              shift and go to state 25
+    LPAREN          shift and go to state 33
+
+    expression                     shift and go to state 26
+    comparison                     shift and go to state 27
+    addition                       shift and go to state 28
+    multiplication                 shift and go to state 29
+    base                           shift and go to state 30
+
+state 19
+
+    (11) variable_declaration -> FLOATTYPE ID . SEMI
+
+    SEMI            shift and go to state 34
+
+
+state 20
+
+    (14) if_else_statement -> IF LPAREN . expression RPAREN statement ELSE statement
+    (17) expression -> . comparison
+    (18) comparison -> . addition EQUALITY addition
+    (19) comparison -> . addition LESS_THAN addition
+    (20) comparison -> . addition
+    (21) addition -> . multiplication addition_tail
+    (25) multiplication -> . base multiplication_tail
+    (29) base -> . NUMBER
+    (30) base -> . FLOAT
+    (31) base -> . ID
+    (32) base -> . LPAREN expression RPAREN
+
+    NUMBER          shift and go to state 31
+    FLOAT           shift and go to state 32
+    ID              shift and go to state 25
+    LPAREN          shift and go to state 33
+
+    expression                     shift and go to state 35
+    comparison                     shift and go to state 27
+    addition                       shift and go to state 28
+    multiplication                 shift and go to state 29
+    base                           shift and go to state 30
+
+state 21
+
+    (15) for_loop_statement -> FOR LPAREN . assignment_statement expression SEMI assignment_no_semi RPAREN statement
+    (12) assignment_statement -> . ID ASSIGN expression SEMI
+
+    ID              shift and go to state 10
+
+    assignment_statement           shift and go to state 36
+
+state 22
+
+    (16) block_statement -> LBRACE statement_list . RBRACE
+
+    RBRACE          shift and go to state 37
+
+
+state 23
+
+    (3) statement_list_tail -> statement statement_list_tail .
+
+    $end            reduce using rule 3 (statement_list_tail -> statement statement_list_tail .)
+    RBRACE          reduce using rule 3 (statement_list_tail -> statement statement_list_tail .)
+
+
+state 24
+
+    (10) variable_declaration -> INT ID SEMI .
+
+    INT             reduce using rule 10 (variable_declaration -> INT ID SEMI .)
+    FLOATTYPE       reduce using rule 10 (variable_declaration -> INT ID SEMI .)
+    ID              reduce using rule 10 (variable_declaration -> INT ID SEMI .)
+    IF              reduce using rule 10 (variable_declaration -> INT ID SEMI .)
+    FOR             reduce using rule 10 (variable_declaration -> INT ID SEMI .)
+    LBRACE          reduce using rule 10 (variable_declaration -> INT ID SEMI .)
+    $end            reduce using rule 10 (variable_declaration -> INT ID SEMI .)
+    RBRACE          reduce using rule 10 (variable_declaration -> INT ID SEMI .)
+    ELSE            reduce using rule 10 (variable_declaration -> INT ID SEMI .)
+
+
+state 25
+
+    (31) base -> ID .
+
+    TIMES           reduce using rule 31 (base -> ID .)
+    DIVIDE          reduce using rule 31 (base -> ID .)
+    PLUS            reduce using rule 31 (base -> ID .)
+    MINUS           reduce using rule 31 (base -> ID .)
+    EQUALITY        reduce using rule 31 (base -> ID .)
+    LESS_THAN       reduce using rule 31 (base -> ID .)
+    SEMI            reduce using rule 31 (base -> ID .)
+    RPAREN          reduce using rule 31 (base -> ID .)
+
+
+state 26
+
+    (12) assignment_statement -> ID ASSIGN expression . SEMI
+
+    SEMI            shift and go to state 38
+
+
+state 27
+
+    (17) expression -> comparison .
+
+    SEMI            reduce using rule 17 (expression -> comparison .)
+    RPAREN          reduce using rule 17 (expression -> comparison .)
+
+
+state 28
+
+    (18) comparison -> addition . EQUALITY addition
+    (19) comparison -> addition . LESS_THAN addition
+    (20) comparison -> addition .
+
+    EQUALITY        shift and go to state 39
+    LESS_THAN       shift and go to state 40
+    SEMI            reduce using rule 20 (comparison -> addition .)
+    RPAREN          reduce using rule 20 (comparison -> addition .)
+
+
+state 29
+
+    (21) addition -> multiplication . addition_tail
+    (22) addition_tail -> . PLUS multiplication addition_tail
+    (23) addition_tail -> . MINUS multiplication addition_tail
+    (24) addition_tail -> .
+
+    PLUS            shift and go to state 42
+    MINUS           shift and go to state 43
+    EQUALITY        reduce using rule 24 (addition_tail -> .)
+    LESS_THAN       reduce using rule 24 (addition_tail -> .)
+    SEMI            reduce using rule 24 (addition_tail -> .)
+    RPAREN          reduce using rule 24 (addition_tail -> .)
+
+    addition_tail                  shift and go to state 41
+
+state 30
+
+    (25) multiplication -> base . multiplication_tail
+    (26) multiplication_tail -> . TIMES base multiplication_tail
+    (27) multiplication_tail -> . DIVIDE base multiplication_tail
+    (28) multiplication_tail -> .
+
+    TIMES           shift and go to state 45
+    DIVIDE          shift and go to state 46
+    PLUS            reduce using rule 28 (multiplication_tail -> .)
+    MINUS           reduce using rule 28 (multiplication_tail -> .)
+    EQUALITY        reduce using rule 28 (multiplication_tail -> .)
+    LESS_THAN       reduce using rule 28 (multiplication_tail -> .)
+    SEMI            reduce using rule 28 (multiplication_tail -> .)
+    RPAREN          reduce using rule 28 (multiplication_tail -> .)
+
+    multiplication_tail            shift and go to state 44
+
+state 31
+
+    (29) base -> NUMBER .
+
+    TIMES           reduce using rule 29 (base -> NUMBER .)
+    DIVIDE          reduce using rule 29 (base -> NUMBER .)
+    PLUS            reduce using rule 29 (base -> NUMBER .)
+    MINUS           reduce using rule 29 (base -> NUMBER .)
+    EQUALITY        reduce using rule 29 (base -> NUMBER .)
+    LESS_THAN       reduce using rule 29 (base -> NUMBER .)
+    SEMI            reduce using rule 29 (base -> NUMBER .)
+    RPAREN          reduce using rule 29 (base -> NUMBER .)
+
+
+state 32
+
+    (30) base -> FLOAT .
+
+    TIMES           reduce using rule 30 (base -> FLOAT .)
+    DIVIDE          reduce using rule 30 (base -> FLOAT .)
+    PLUS            reduce using rule 30 (base -> FLOAT .)
+    MINUS           reduce using rule 30 (base -> FLOAT .)
+    EQUALITY        reduce using rule 30 (base -> FLOAT .)
+    LESS_THAN       reduce using rule 30 (base -> FLOAT .)
+    SEMI            reduce using rule 30 (base -> FLOAT .)
+    RPAREN          reduce using rule 30 (base -> FLOAT .)
+
+
+state 33
+
+    (32) base -> LPAREN . expression RPAREN
+    (17) expression -> . comparison
+    (18) comparison -> . addition EQUALITY addition
+    (19) comparison -> . addition LESS_THAN addition
+    (20) comparison -> . addition
+    (21) addition -> . multiplication addition_tail
+    (25) multiplication -> . base multiplication_tail
+    (29) base -> . NUMBER
+    (30) base -> . FLOAT
+    (31) base -> . ID
+    (32) base -> . LPAREN expression RPAREN
+
+    NUMBER          shift and go to state 31
+    FLOAT           shift and go to state 32
+    ID              shift and go to state 25
+    LPAREN          shift and go to state 33
+
+    expression                     shift and go to state 47
+    comparison                     shift and go to state 27
+    addition                       shift and go to state 28
+    multiplication                 shift and go to state 29
+    base                           shift and go to state 30
+
+state 34
+
+    (11) variable_declaration -> FLOATTYPE ID SEMI .
+
+    INT             reduce using rule 11 (variable_declaration -> FLOATTYPE ID SEMI .)
+    FLOATTYPE       reduce using rule 11 (variable_declaration -> FLOATTYPE ID SEMI .)
+    ID              reduce using rule 11 (variable_declaration -> FLOATTYPE ID SEMI .)
+    IF              reduce using rule 11 (variable_declaration -> FLOATTYPE ID SEMI .)
+    FOR             reduce using rule 11 (variable_declaration -> FLOATTYPE ID SEMI .)
+    LBRACE          reduce using rule 11 (variable_declaration -> FLOATTYPE ID SEMI .)
+    $end            reduce using rule 11 (variable_declaration -> FLOATTYPE ID SEMI .)
+    RBRACE          reduce using rule 11 (variable_declaration -> FLOATTYPE ID SEMI .)
+    ELSE            reduce using rule 11 (variable_declaration -> FLOATTYPE ID SEMI .)
+
+
+state 35
+
+    (14) if_else_statement -> IF LPAREN expression . RPAREN statement ELSE statement
+
+    RPAREN          shift and go to state 48
+
+
+state 36
+
+    (15) for_loop_statement -> FOR LPAREN assignment_statement . expression SEMI assignment_no_semi RPAREN statement
+    (17) expression -> . comparison
+    (18) comparison -> . addition EQUALITY addition
+    (19) comparison -> . addition LESS_THAN addition
+    (20) comparison -> . addition
+    (21) addition -> . multiplication addition_tail
+    (25) multiplication -> . base multiplication_tail
+    (29) base -> . NUMBER
+    (30) base -> . FLOAT
+    (31) base -> . ID
+    (32) base -> . LPAREN expression RPAREN
+
+    NUMBER          shift and go to state 31
+    FLOAT           shift and go to state 32
+    ID              shift and go to state 25
+    LPAREN          shift and go to state 33
+
+    expression                     shift and go to state 49
+    comparison                     shift and go to state 27
+    addition                       shift and go to state 28
+    multiplication                 shift and go to state 29
+    base                           shift and go to state 30
+
+state 37
+
+    (16) block_statement -> LBRACE statement_list RBRACE .
+
+    INT             reduce using rule 16 (block_statement -> LBRACE statement_list RBRACE .)
+    FLOATTYPE       reduce using rule 16 (block_statement -> LBRACE statement_list RBRACE .)
+    ID              reduce using rule 16 (block_statement -> LBRACE statement_list RBRACE .)
+    IF              reduce using rule 16 (block_statement -> LBRACE statement_list RBRACE .)
+    FOR             reduce using rule 16 (block_statement -> LBRACE statement_list RBRACE .)
+    LBRACE          reduce using rule 16 (block_statement -> LBRACE statement_list RBRACE .)
+    $end            reduce using rule 16 (block_statement -> LBRACE statement_list RBRACE .)
+    RBRACE          reduce using rule 16 (block_statement -> LBRACE statement_list RBRACE .)
+    ELSE            reduce using rule 16 (block_statement -> LBRACE statement_list RBRACE .)
+
+
+state 38
+
+    (12) assignment_statement -> ID ASSIGN expression SEMI .
+
+    INT             reduce using rule 12 (assignment_statement -> ID ASSIGN expression SEMI .)
+    FLOATTYPE       reduce using rule 12 (assignment_statement -> ID ASSIGN expression SEMI .)
+    ID              reduce using rule 12 (assignment_statement -> ID ASSIGN expression SEMI .)
+    IF              reduce using rule 12 (assignment_statement -> ID ASSIGN expression SEMI .)
+    FOR             reduce using rule 12 (assignment_statement -> ID ASSIGN expression SEMI .)
+    LBRACE          reduce using rule 12 (assignment_statement -> ID ASSIGN expression SEMI .)
+    $end            reduce using rule 12 (assignment_statement -> ID ASSIGN expression SEMI .)
+    RBRACE          reduce using rule 12 (assignment_statement -> ID ASSIGN expression SEMI .)
+    NUMBER          reduce using rule 12 (assignment_statement -> ID ASSIGN expression SEMI .)
+    FLOAT           reduce using rule 12 (assignment_statement -> ID ASSIGN expression SEMI .)
+    LPAREN          reduce using rule 12 (assignment_statement -> ID ASSIGN expression SEMI .)
+    ELSE            reduce using rule 12 (assignment_statement -> ID ASSIGN expression SEMI .)
+
+
+state 39
+
+    (18) comparison -> addition EQUALITY . addition
+    (21) addition -> . multiplication addition_tail
+    (25) multiplication -> . base multiplication_tail
+    (29) base -> . NUMBER
+    (30) base -> . FLOAT
+    (31) base -> . ID
+    (32) base -> . LPAREN expression RPAREN
+
+    NUMBER          shift and go to state 31
+    FLOAT           shift and go to state 32
+    ID              shift and go to state 25
+    LPAREN          shift and go to state 33
+
+    addition                       shift and go to state 50
+    multiplication                 shift and go to state 29
+    base                           shift and go to state 30
+
+state 40
+
+    (19) comparison -> addition LESS_THAN . addition
+    (21) addition -> . multiplication addition_tail
+    (25) multiplication -> . base multiplication_tail
+    (29) base -> . NUMBER
+    (30) base -> . FLOAT
+    (31) base -> . ID
+    (32) base -> . LPAREN expression RPAREN
+
+    NUMBER          shift and go to state 31
+    FLOAT           shift and go to state 32
+    ID              shift and go to state 25
+    LPAREN          shift and go to state 33
+
+    addition                       shift and go to state 51
+    multiplication                 shift and go to state 29
+    base                           shift and go to state 30
+
+state 41
+
+    (21) addition -> multiplication addition_tail .
+
+    EQUALITY        reduce using rule 21 (addition -> multiplication addition_tail .)
+    LESS_THAN       reduce using rule 21 (addition -> multiplication addition_tail .)
+    SEMI            reduce using rule 21 (addition -> multiplication addition_tail .)
+    RPAREN          reduce using rule 21 (addition -> multiplication addition_tail .)
+
+
+state 42
+
+    (22) addition_tail -> PLUS . multiplication addition_tail
+    (25) multiplication -> . base multiplication_tail
+    (29) base -> . NUMBER
+    (30) base -> . FLOAT
+    (31) base -> . ID
+    (32) base -> . LPAREN expression RPAREN
+
+    NUMBER          shift and go to state 31
+    FLOAT           shift and go to state 32
+    ID              shift and go to state 25
+    LPAREN          shift and go to state 33
+
+    multiplication                 shift and go to state 52
+    base                           shift and go to state 30
+
+state 43
+
+    (23) addition_tail -> MINUS . multiplication addition_tail
+    (25) multiplication -> . base multiplication_tail
+    (29) base -> . NUMBER
+    (30) base -> . FLOAT
+    (31) base -> . ID
+    (32) base -> . LPAREN expression RPAREN
+
+    NUMBER          shift and go to state 31
+    FLOAT           shift and go to state 32
+    ID              shift and go to state 25
+    LPAREN          shift and go to state 33
+
+    multiplication                 shift and go to state 53
+    base                           shift and go to state 30
+
+state 44
+
+    (25) multiplication -> base multiplication_tail .
+
+    PLUS            reduce using rule 25 (multiplication -> base multiplication_tail .)
+    MINUS           reduce using rule 25 (multiplication -> base multiplication_tail .)
+    EQUALITY        reduce using rule 25 (multiplication -> base multiplication_tail .)
+    LESS_THAN       reduce using rule 25 (multiplication -> base multiplication_tail .)
+    SEMI            reduce using rule 25 (multiplication -> base multiplication_tail .)
+    RPAREN          reduce using rule 25 (multiplication -> base multiplication_tail .)
+
+
+state 45
+
+    (26) multiplication_tail -> TIMES . base multiplication_tail
+    (29) base -> . NUMBER
+    (30) base -> . FLOAT
+    (31) base -> . ID
+    (32) base -> . LPAREN expression RPAREN
+
+    NUMBER          shift and go to state 31
+    FLOAT           shift and go to state 32
+    ID              shift and go to state 25
+    LPAREN          shift and go to state 33
+
+    base                           shift and go to state 54
+
+state 46
+
+    (27) multiplication_tail -> DIVIDE . base multiplication_tail
+    (29) base -> . NUMBER
+    (30) base -> . FLOAT
+    (31) base -> . ID
+    (32) base -> . LPAREN expression RPAREN
+
+    NUMBER          shift and go to state 31
+    FLOAT           shift and go to state 32
+    ID              shift and go to state 25
+    LPAREN          shift and go to state 33
+
+    base                           shift and go to state 55
+
+state 47
+
+    (32) base -> LPAREN expression . RPAREN
+
+    RPAREN          shift and go to state 56
+
+
+state 48
+
+    (14) if_else_statement -> IF LPAREN expression RPAREN . statement ELSE statement
+    (5) statement -> . variable_declaration
+    (6) statement -> . assignment_statement
+    (7) statement -> . if_else_statement
+    (8) statement -> . for_loop_statement
+    (9) statement -> . block_statement
+    (10) variable_declaration -> . INT ID SEMI
+    (11) variable_declaration -> . FLOATTYPE ID SEMI
+    (12) assignment_statement -> . ID ASSIGN expression SEMI
+    (14) if_else_statement -> . IF LPAREN expression RPAREN statement ELSE statement
+    (15) for_loop_statement -> . FOR LPAREN assignment_statement expression SEMI assignment_no_semi RPAREN statement
+    (16) block_statement -> . LBRACE statement_list RBRACE
+
+    INT             shift and go to state 9
+    FLOATTYPE       shift and go to state 11
+    ID              shift and go to state 10
+    IF              shift and go to state 12
+    FOR             shift and go to state 13
+    LBRACE          shift and go to state 14
+
+    statement                      shift and go to state 57
+    variable_declaration           shift and go to state 4
+    assignment_statement           shift and go to state 5
+    if_else_statement              shift and go to state 6
+    for_loop_statement             shift and go to state 7
+    block_statement                shift and go to state 8
+
+state 49
+
+    (15) for_loop_statement -> FOR LPAREN assignment_statement expression . SEMI assignment_no_semi RPAREN statement
+
+    SEMI            shift and go to state 58
+
+
+state 50
+
+    (18) comparison -> addition EQUALITY addition .
+
+    SEMI            reduce using rule 18 (comparison -> addition EQUALITY addition .)
+    RPAREN          reduce using rule 18 (comparison -> addition EQUALITY addition .)
+
+
+state 51
+
+    (19) comparison -> addition LESS_THAN addition .
+
+    SEMI            reduce using rule 19 (comparison -> addition LESS_THAN addition .)
+    RPAREN          reduce using rule 19 (comparison -> addition LESS_THAN addition .)
+
+
+state 52
+
+    (22) addition_tail -> PLUS multiplication . addition_tail
+    (22) addition_tail -> . PLUS multiplication addition_tail
+    (23) addition_tail -> . MINUS multiplication addition_tail
+    (24) addition_tail -> .
+
+    PLUS            shift and go to state 42
+    MINUS           shift and go to state 43
+    EQUALITY        reduce using rule 24 (addition_tail -> .)
+    LESS_THAN       reduce using rule 24 (addition_tail -> .)
+    SEMI            reduce using rule 24 (addition_tail -> .)
+    RPAREN          reduce using rule 24 (addition_tail -> .)
+
+    addition_tail                  shift and go to state 59
+
+state 53
+
+    (23) addition_tail -> MINUS multiplication . addition_tail
+    (22) addition_tail -> . PLUS multiplication addition_tail
+    (23) addition_tail -> . MINUS multiplication addition_tail
+    (24) addition_tail -> .
+
+    PLUS            shift and go to state 42
+    MINUS           shift and go to state 43
+    EQUALITY        reduce using rule 24 (addition_tail -> .)
+    LESS_THAN       reduce using rule 24 (addition_tail -> .)
+    SEMI            reduce using rule 24 (addition_tail -> .)
+    RPAREN          reduce using rule 24 (addition_tail -> .)
+
+    addition_tail                  shift and go to state 60
+
+state 54
+
+    (26) multiplication_tail -> TIMES base . multiplication_tail
+    (26) multiplication_tail -> . TIMES base multiplication_tail
+    (27) multiplication_tail -> . DIVIDE base multiplication_tail
+    (28) multiplication_tail -> .
+
+    TIMES           shift and go to state 45
+    DIVIDE          shift and go to state 46
+    PLUS            reduce using rule 28 (multiplication_tail -> .)
+    MINUS           reduce using rule 28 (multiplication_tail -> .)
+    EQUALITY        reduce using rule 28 (multiplication_tail -> .)
+    LESS_THAN       reduce using rule 28 (multiplication_tail -> .)
+    SEMI            reduce using rule 28 (multiplication_tail -> .)
+    RPAREN          reduce using rule 28 (multiplication_tail -> .)
+
+    multiplication_tail            shift and go to state 61
+
+state 55
+
+    (27) multiplication_tail -> DIVIDE base . multiplication_tail
+    (26) multiplication_tail -> . TIMES base multiplication_tail
+    (27) multiplication_tail -> . DIVIDE base multiplication_tail
+    (28) multiplication_tail -> .
+
+    TIMES           shift and go to state 45
+    DIVIDE          shift and go to state 46
+    PLUS            reduce using rule 28 (multiplication_tail -> .)
+    MINUS           reduce using rule 28 (multiplication_tail -> .)
+    EQUALITY        reduce using rule 28 (multiplication_tail -> .)
+    LESS_THAN       reduce using rule 28 (multiplication_tail -> .)
+    SEMI            reduce using rule 28 (multiplication_tail -> .)
+    RPAREN          reduce using rule 28 (multiplication_tail -> .)
+
+    multiplication_tail            shift and go to state 62
+
+state 56
+
+    (32) base -> LPAREN expression RPAREN .
+
+    TIMES           reduce using rule 32 (base -> LPAREN expression RPAREN .)
+    DIVIDE          reduce using rule 32 (base -> LPAREN expression RPAREN .)
+    PLUS            reduce using rule 32 (base -> LPAREN expression RPAREN .)
+    MINUS           reduce using rule 32 (base -> LPAREN expression RPAREN .)
+    EQUALITY        reduce using rule 32 (base -> LPAREN expression RPAREN .)
+    LESS_THAN       reduce using rule 32 (base -> LPAREN expression RPAREN .)
+    SEMI            reduce using rule 32 (base -> LPAREN expression RPAREN .)
+    RPAREN          reduce using rule 32 (base -> LPAREN expression RPAREN .)
+
+
+state 57
+
+    (14) if_else_statement -> IF LPAREN expression RPAREN statement . ELSE statement
+
+    ELSE            shift and go to state 63
+
+
+state 58
+
+    (15) for_loop_statement -> FOR LPAREN assignment_statement expression SEMI . assignment_no_semi RPAREN statement
+    (13) assignment_no_semi -> . ID ASSIGN expression
+
+    ID              shift and go to state 65
+
+    assignment_no_semi             shift and go to state 64
+
+state 59
+
+    (22) addition_tail -> PLUS multiplication addition_tail .
+
+    EQUALITY        reduce using rule 22 (addition_tail -> PLUS multiplication addition_tail .)
+    LESS_THAN       reduce using rule 22 (addition_tail -> PLUS multiplication addition_tail .)
+    SEMI            reduce using rule 22 (addition_tail -> PLUS multiplication addition_tail .)
+    RPAREN          reduce using rule 22 (addition_tail -> PLUS multiplication addition_tail .)
+
+
+state 60
+
+    (23) addition_tail -> MINUS multiplication addition_tail .
+
+    EQUALITY        reduce using rule 23 (addition_tail -> MINUS multiplication addition_tail .)
+    LESS_THAN       reduce using rule 23 (addition_tail -> MINUS multiplication addition_tail .)
+    SEMI            reduce using rule 23 (addition_tail -> MINUS multiplication addition_tail .)
+    RPAREN          reduce using rule 23 (addition_tail -> MINUS multiplication addition_tail .)
+
+
+state 61
+
+    (26) multiplication_tail -> TIMES base multiplication_tail .
+
+    PLUS            reduce using rule 26 (multiplication_tail -> TIMES base multiplication_tail .)
+    MINUS           reduce using rule 26 (multiplication_tail -> TIMES base multiplication_tail .)
+    EQUALITY        reduce using rule 26 (multiplication_tail -> TIMES base multiplication_tail .)
+    LESS_THAN       reduce using rule 26 (multiplication_tail -> TIMES base multiplication_tail .)
+    SEMI            reduce using rule 26 (multiplication_tail -> TIMES base multiplication_tail .)
+    RPAREN          reduce using rule 26 (multiplication_tail -> TIMES base multiplication_tail .)
+
+
+state 62
+
+    (27) multiplication_tail -> DIVIDE base multiplication_tail .
+
+    PLUS            reduce using rule 27 (multiplication_tail -> DIVIDE base multiplication_tail .)
+    MINUS           reduce using rule 27 (multiplication_tail -> DIVIDE base multiplication_tail .)
+    EQUALITY        reduce using rule 27 (multiplication_tail -> DIVIDE base multiplication_tail .)
+    LESS_THAN       reduce using rule 27 (multiplication_tail -> DIVIDE base multiplication_tail .)
+    SEMI            reduce using rule 27 (multiplication_tail -> DIVIDE base multiplication_tail .)
+    RPAREN          reduce using rule 27 (multiplication_tail -> DIVIDE base multiplication_tail .)
+
+
+state 63
+
+    (14) if_else_statement -> IF LPAREN expression RPAREN statement ELSE . statement
+    (5) statement -> . variable_declaration
+    (6) statement -> . assignment_statement
+    (7) statement -> . if_else_statement
+    (8) statement -> . for_loop_statement
+    (9) statement -> . block_statement
+    (10) variable_declaration -> . INT ID SEMI
+    (11) variable_declaration -> . FLOATTYPE ID SEMI
+    (12) assignment_statement -> . ID ASSIGN expression SEMI
+    (14) if_else_statement -> . IF LPAREN expression RPAREN statement ELSE statement
+    (15) for_loop_statement -> . FOR LPAREN assignment_statement expression SEMI assignment_no_semi RPAREN statement
+    (16) block_statement -> . LBRACE statement_list RBRACE
+
+    INT             shift and go to state 9
+    FLOATTYPE       shift and go to state 11
+    ID              shift and go to state 10
+    IF              shift and go to state 12
+    FOR             shift and go to state 13
+    LBRACE          shift and go to state 14
+
+    statement                      shift and go to state 66
+    variable_declaration           shift and go to state 4
+    assignment_statement           shift and go to state 5
+    if_else_statement              shift and go to state 6
+    for_loop_statement             shift and go to state 7
+    block_statement                shift and go to state 8
+
+state 64
+
+    (15) for_loop_statement -> FOR LPAREN assignment_statement expression SEMI assignment_no_semi . RPAREN statement
+
+    RPAREN          shift and go to state 67
+
+
+state 65
+
+    (13) assignment_no_semi -> ID . ASSIGN expression
+
+    ASSIGN          shift and go to state 68
+
+
+state 66
+
+    (14) if_else_statement -> IF LPAREN expression RPAREN statement ELSE statement .
+
+    INT             reduce using rule 14 (if_else_statement -> IF LPAREN expression RPAREN statement ELSE statement .)
+    FLOATTYPE       reduce using rule 14 (if_else_statement -> IF LPAREN expression RPAREN statement ELSE statement .)
+    ID              reduce using rule 14 (if_else_statement -> IF LPAREN expression RPAREN statement ELSE statement .)
+    IF              reduce using rule 14 (if_else_statement -> IF LPAREN expression RPAREN statement ELSE statement .)
+    FOR             reduce using rule 14 (if_else_statement -> IF LPAREN expression RPAREN statement ELSE statement .)
+    LBRACE          reduce using rule 14 (if_else_statement -> IF LPAREN expression RPAREN statement ELSE statement .)
+    $end            reduce using rule 14 (if_else_statement -> IF LPAREN expression RPAREN statement ELSE statement .)
+    RBRACE          reduce using rule 14 (if_else_statement -> IF LPAREN expression RPAREN statement ELSE statement .)
+    ELSE            reduce using rule 14 (if_else_statement -> IF LPAREN expression RPAREN statement ELSE statement .)
+
+
+state 67
+
+    (15) for_loop_statement -> FOR LPAREN assignment_statement expression SEMI assignment_no_semi RPAREN . statement
+    (5) statement -> . variable_declaration
+    (6) statement -> . assignment_statement
+    (7) statement -> . if_else_statement
+    (8) statement -> . for_loop_statement
+    (9) statement -> . block_statement
+    (10) variable_declaration -> . INT ID SEMI
+    (11) variable_declaration -> . FLOATTYPE ID SEMI
+    (12) assignment_statement -> . ID ASSIGN expression SEMI
+    (14) if_else_statement -> . IF LPAREN expression RPAREN statement ELSE statement
+    (15) for_loop_statement -> . FOR LPAREN assignment_statement expression SEMI assignment_no_semi RPAREN statement
+    (16) block_statement -> . LBRACE statement_list RBRACE
+
+    INT             shift and go to state 9
+    FLOATTYPE       shift and go to state 11
+    ID              shift and go to state 10
+    IF              shift and go to state 12
+    FOR             shift and go to state 13
+    LBRACE          shift and go to state 14
+
+    assignment_statement           shift and go to state 5
+    statement                      shift and go to state 69
+    variable_declaration           shift and go to state 4
+    if_else_statement              shift and go to state 6
+    for_loop_statement             shift and go to state 7
+    block_statement                shift and go to state 8
+
+state 68
+
+    (13) assignment_no_semi -> ID ASSIGN . expression
+    (17) expression -> . comparison
+    (18) comparison -> . addition EQUALITY addition
+    (19) comparison -> . addition LESS_THAN addition
+    (20) comparison -> . addition
+    (21) addition -> . multiplication addition_tail
+    (25) multiplication -> . base multiplication_tail
+    (29) base -> . NUMBER
+    (30) base -> . FLOAT
+    (31) base -> . ID
+    (32) base -> . LPAREN expression RPAREN
+
+    NUMBER          shift and go to state 31
+    FLOAT           shift and go to state 32
+    ID              shift and go to state 25
+    LPAREN          shift and go to state 33
+
+    expression                     shift and go to state 70
+    comparison                     shift and go to state 27
+    addition                       shift and go to state 28
+    multiplication                 shift and go to state 29
+    base                           shift and go to state 30
+
+state 69
+
+    (15) for_loop_statement -> FOR LPAREN assignment_statement expression SEMI assignment_no_semi RPAREN statement .
+
+    INT             reduce using rule 15 (for_loop_statement -> FOR LPAREN assignment_statement expression SEMI assignment_no_semi RPAREN statement .)
+    FLOATTYPE       reduce using rule 15 (for_loop_statement -> FOR LPAREN assignment_statement expression SEMI assignment_no_semi RPAREN statement .)
+    ID              reduce using rule 15 (for_loop_statement -> FOR LPAREN assignment_statement expression SEMI assignment_no_semi RPAREN statement .)
+    IF              reduce using rule 15 (for_loop_statement -> FOR LPAREN assignment_statement expression SEMI assignment_no_semi RPAREN statement .)
+    FOR             reduce using rule 15 (for_loop_statement -> FOR LPAREN assignment_statement expression SEMI assignment_no_semi RPAREN statement .)
+    LBRACE          reduce using rule 15 (for_loop_statement -> FOR LPAREN assignment_statement expression SEMI assignment_no_semi RPAREN statement .)
+    $end            reduce using rule 15 (for_loop_statement -> FOR LPAREN assignment_statement expression SEMI assignment_no_semi RPAREN statement .)
+    RBRACE          reduce using rule 15 (for_loop_statement -> FOR LPAREN assignment_statement expression SEMI assignment_no_semi RPAREN statement .)
+    ELSE            reduce using rule 15 (for_loop_statement -> FOR LPAREN assignment_statement expression SEMI assignment_no_semi RPAREN statement .)
+
+
+state 70
+
+    (13) assignment_no_semi -> ID ASSIGN expression .
+
+    RPAREN          reduce using rule 13 (assignment_no_semi -> ID ASSIGN expression .)
+

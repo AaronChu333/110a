@@ -1,0 +1,83 @@
+#Please write the grammar you will use here.
+Tokens
+    LPAR = "("
+    RPAR = ")"
+    LBRACE = "{"
+    RBRACE = "}"
+    SEMI = ";"
+    ASSIGN = "="
+    PLUS = "+"
+    MINUS = "-"
+    TIMES = "*"
+    DIVIDE = "/"
+    EQUALITY = "=="
+    LESS_THAN = "<"
+    GREATER_THAN = ">"
+    ID = "ID"
+    NUM = "NUM"
+
+Keywords = {FOR, IF, ELSE, INT, FLOAT}
+
+Grammar Rules with FIRST+ sets in {}
+
+program → statement_list                     {INT, FLOAT, ID, IF, FOR, LBRACE, ""}
+
+statement_list → statement statement_list   {INT, FLOAT, ID, IF, FOR, LBRACE}
+                | ""                         {RBRACE, None}
+
+statement →
+    declaration_statement                    {INT, FLOAT}
+  | assignment_statement                     {ID}
+  | if_else_statement                        {IF}
+  | block_statement                          {LBRACE}
+  | for_loop_statement                       {FOR}
+
+declaration_statement →
+    INT ID SEMI                              {INT}
+  | FLOAT ID SEMI                            {FLOAT}
+
+assignment_statement →
+    assignment_statement_base SEMI           {ID}
+
+assignment_statement_base →
+    ID ASSIGN expr                           {ID}
+
+if_else_statement →
+    IF LPAR expr RPAR statement ELSE statement    {IF}
+
+block_statement →
+    LBRACE statement_list RBRACE             {LBRACE}
+
+for_loop_statement →
+    FOR LPAR assignment_statement_base SEMI expr SEMI assignment_statement_base RPAR statement    {FOR}
+
+expr →
+    simple_expr expr_tail                    {ID, NUM, FLOAT, LPAR}
+
+expr_tail →
+    EQUALITY simple_expr expr_tail                 {EQUALITY}
+  | LESS_THAN simple_expr expr_tail          {LESS_THAN}
+  | GREATER_THAN simple_expr expr_tail       {GREATER_THAN}
+  | ""                                        {SEMI, RPAR}
+
+simple_expr →
+    term simple_expr_tail                    {ID, NUM, FLOAT, LPAR}
+
+simple_expr_tail →
+    PLUS term simple_expr_tail               {PLUS}
+  | MINUS term simple_expr_tail              {MINUS}
+  | ""                                        {SEMI, RPAR, EQUALITY, LESS_THAN, GREATER_THAN}
+
+term →
+    factor term_tail                         {ID, NUM, FLOAT, LPAR}
+
+term_tail →
+    TIMES factor term_tail                   {TIMES}
+  | DIV factor term_tail                     {DIV}
+  | ""                                        {SEMI, RPAR, EQUALITY, LESS_THAN, GREATER_THAN, PLUS, MINUS}
+
+factor →
+    NUM                                      {NUM}
+  | FLOAT                                    {FLOAT}
+  | ID                                       {ID}
+  | LPAR expr RPAR                           {LPAR}

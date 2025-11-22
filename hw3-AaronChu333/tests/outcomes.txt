@@ -1,0 +1,61 @@
+# describe the outcomes of your test cases here
+Part 1
+Test 1 Pass
+Test 2 Pass
+Test 3 Pass
+
+Test 4 Fail on line 1 no semi
+int x
+x = 1;
+
+Test 5 Fail on line 2 no left parenthesis
+int x;          
+if x < 10)      
+    x = 1;    
+
+Test 6 Pass
+int x;
+for (x = 0; x < 8; x = x + 1) {
+    x = x + 2;
+}
+
+
+Test 7 Pass
+int x;
+x = 0;
+if (x < 5)
+    x = x + 1;
+else
+    x = x - 1;
+
+Part 2
+Test 1 Pass
+Test 2 Pass
+Test 3 Pass but did originally fail because I didn't have > in my tokens so I added it.
+
+Test 4 Pass 
+int x;
+float z;
+x = 1;
+z = 3.14;
+x = x + 1;
+
+Test 5 Fail on line 5
+{
+    int x;
+    x = 1;
+}
+x = 2;  
+
+Test 6 Pass
+int x;
+x = 1;
+{
+    float y;
+    y = 3.0;
+    {
+        int z;
+        z = x + y;
+    }
+}
+
